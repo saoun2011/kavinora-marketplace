@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAVINORA — Made in India. Inspired by Heritage. Created for the World.</title>
+  <style>
+    :root {
+      --ivory: #FAF6F0;
+      --sand: #F1E8DC;
+      --sand-dark: #E4D5C0;
+      --terracotta: #B85032;
+      --terracotta-dark: #923A21;
+      --gold: #C59B27;
+      --gold-light: #E8C96B;
+      --charcoal: #231D1A;
+      --muted: #665A51;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--charcoal);
+      color: var(--ivory);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.3);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--terracotta);
+      background: var(--ivory);
+    }
+    .logo-title {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      display: block;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--terracotta); }
+    .bag-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .bag-btn:hover { background: var(--charcoal); color: var(--ivory); }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--sand) 0%, var(--ivory) 100%);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.25);
+      padding: 64px 0 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--ivory);
+      border: 1px solid var(--gold);
+      color: var(--terracotta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.08;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .hero h1 span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 540px;
+      margin-bottom: 30px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--ivory);
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--ivory); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(197, 155, 39, 0.35);
+      max-width: 460px;
+    }
+    .stats strong { font-family: Georgia, serif; font-size: 26px; display: block; }
+    .stats span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+    /* 3D Hero Canvas Box */
+    .hero-3d-box {
+      position: relative;
+      height: 480px;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, #FBF4E9 0%, #E5D2B5 100%);
+      border: 1.5px solid rgba(197, 155, 39, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(35, 29, 26, 0.18);
+      overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .canvas-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(250, 246, 240, 0.92);
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(197, 155, 39, 0.4);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* Section Headings */
+    .section { padding: 84px 0; }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-header h2 { font-size: clamp(32px, 4vw, 46px); margin-bottom: 14px; }
+    .section-header p { color: var(--muted); font-size: 16px; }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--sand);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 155, 39, 0.28);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -15px rgba(184, 80, 50, 0.22);
+    }
+    .art-banner {
+      height: 210px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-body { padding: 26px; }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .card h3 { font-size: 24px; margin: 8px 0 10px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .card-footer {
+      padding: 0 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Dark 3D Atelier Section */
+    .dark-studio {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 88px 0;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .studio-canvas-wrap {
+      height: 450px;
+      border-radius: 26px;
+      background: radial-gradient(circle at center, #332924 0%, #171210 100%);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .model-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 246, 240, 0.2);
+      background: transparent;
+      color: var(--ivory);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .tab-btn.active {
+      background: var(--terracotta);
+      border-color: var(--gold);
+    }
+    .studio-panel {
+      background: #2C2420;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(197, 155, 39, 0.25);
+    }
+    .studio-panel h3 { font-size: 30px; margin: 8px 0 12px; }
+    .studio-panel p { font-size: 14px; color: rgba(250, 246, 240, 0.78); margin-bottom: 24px; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid rgba(250, 246, 240, 0.12);
+    }
+
+    /* Flagship Banner */
+    .flagship-banner {
+      margin-top: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--terracotta) 0%, #7C2E18 100%);
+      color: var(--ivory);
+      padding: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Artisan Quote */
+    .quote-box {
+      background: var(--sand);
+      border-left: 4px solid var(--terracotta);
+      padding: 24px;
+      border-radius: 0 18px 18px 0;
+      margin-top: 20px;
+    }
+
+    /* Contact & Footer */
+    footer {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 80px 0 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(250, 246, 240, 0.15);
+    }
+    .contact-card {
+      background: #2B231F;
+      padding: 32px;
+      border-radius: 24px;
+      border: 1px solid rgba(197, 155, 39, 0.25);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 246, 240, 0.18);
+      background: #1D1714;
+      color: var(--ivory);
+      font-size: 14px;
+    }
+    .full-span { grid-column: span 2; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-size: 13px;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .studio-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-3d-box, .studio-canvas-wrap { height: 380px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full-span { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    Made in India • Inspired by Heritage • Created for the World • Complimentary Global Shipping
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="logo">
+        <div class="logo-badge">K</div>
+        <div>
+          <span class="logo-title">KAVINORA</span>
+          <span class="logo-sub">Heritage Marketplace</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#heritage">Heritage</a>
+        <a href="#showcase-3d" style="color: var(--terracotta);">3D Studio</a>
+        <a href="#categories">Collections</a>
+        <a href="#featured">Featured</a>
+        <a href="#artisans">Artisans</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="bag-btn" onclick="openBag()">Bag (<span id="bag-count">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- 1. HERO WITH INTERACTIVE 3D TEMPLE SANCTUM -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">✦ Rooted in Classical Tamil "Kavin" (கவின்)</span>
+        <h1>Made in India.<br/><span>Inspired by Heritage.</span><br/>Created for the World.</h1>
+        <p>Experience India’s living artistry in interactive 3D. From Chola-inspired bronze sculptures and Kanchipuram handlooms to contemporary Indian architectural design—curated for global collectors.</p>
+        <div class="btn-row">
+          <a href="#showcase-3d" class="btn-primary">Explore 3D Pavilion</a>
+          <a href="#categories" class="btn-outline">Browse Collections</a>
+        </div>
+        <div class="stats">
+          <div><strong>28+</strong><span>Indian Craft Clusters</span></div>
+          <div><strong>100%</strong><span>GI Authenticated</span></div>
+          <div><strong>360°</strong><span>Interactive 3D View</span></div>
+        </div>
+      </div>
+
+      <div class="hero-3d-box">
+        <canvas id="heroCanvas"></canvas>
+        <div class="canvas-badge">
+          <span><strong style="color:var(--terracotta);">✦ 3D Chola Temple Sanctum &amp; Kalash</strong></span>
+          <span style="color:var(--muted);">Drag left/right to rotate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EXPLORE INDIAN HERITAGE -->
+  <section id="heritage" class="section container">
+    <div class="section-header">
+      <span class="eyebrow">Civilisational Legacy</span>
+      <h2>Explore Indian Heritage</h2>
+      <p>Inspired by Sangam literature, Chola maritime trade, and centuries-old artisan guilds across India.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #D9B382, #B85032);">
+          <svg width="140" height="140" viewBox="0 0 120 120" fill="none">
+            <polygon points="60,12 95,48 25,48" fill="#FAF6F0" opacity="0.9"/>
+            <rect x="32" y="48" width="56" height="16" fill="#C59B27"/>
+            <rect x="24" y="64" width="72" height="36" fill="#231D1A"/>
+            <path d="M50 100 V76 A10 10 0 0 1 70 76 V100 Z" fill="#E8C96B"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">01 • Ancient Tamil Heritage</span>
+          <h3>Sangam &amp; Chola Mastery</h3>
+          <p>Celebrating lost-wax bronze casting from Swamimalai, Dravidian temple geometry, and classical Tamil aesthetics (*Kavin*).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #963D23, #C59B27);">
+          <svg width="140" height="140" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="42" stroke="#FAF6F0" stroke-width="3" stroke-dasharray="6 4"/>
+            <polygon points="60,24 96,60 60,96 24,60" stroke="#E8C96B" stroke-width="3" fill="rgba(250,246,240,0.15)"/>
+            <circle cx="60" cy="60" r="14" fill="#FAF6F0"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">02 • Royal Textile Guilds</span>
+          <h3>Living Handloom Traditions</h3>
+          <p>Pure mulberry silk from Kanchipuram, Banarasi brocades, and breathable organic Khadi woven on heritage wooden looms.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #231D1A, #6E5041);">
+          <svg width="140" height="140" viewBox="0 0 120 120" fill="none">
+            <rect x="28" y="28" width="64" height="64" rx="14" stroke="#C59B27" stroke-width="3"/>
+            <circle cx="60" cy="60" r="22" stroke="#FAF6F0" stroke-width="2.5"/>
+            <line x1="60" y1="16" x2="60" y2="104" stroke="#C59B27" stroke-width="1.5"/>
+            <line x1="16" y1="60" x2="104" y2="60" stroke="#C59B27" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">03 • Contemporary Design</span>
+          <h3>Modern Indian Innovation</h3>
+          <p>Bridging ancestral skill with contemporary global ergonomics—sustainable luxury crafted for modern international living.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3D PRODUCT SHOWCASE STUDIO -->
+  <section id="showcase-3d" class="dark-studio">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 40px;">
+        <span class="eyebrow" style="color: var(--gold-light);">Interactive 3D Atelier</span>
+        <h2>Inspect Indian Craftsmanship in 360° 3D</h2>
+        <p style="color: rgba(250,246,240,0.72);">Switch between heirloom 3D artifacts below and drag your mouse or finger to rotate in real time.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-canvas-wrap">
+          <canvas id="productCanvas"></canvas>
+          <div class="canvas-badge" style="background: rgba(35,29,26,0.88); color: var(--gold-light);">
+            <span>✦ Interactive 3D Artifact Viewer</span>
+            <span>Drag to Spin 360°</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="model-tabs">
+            <button class="tab-btn active" id="tab-kalash" onclick="selectArtifact('kalash')">Chola Urn</button>
+            <button class="tab-btn" id="tab-pillar" onclick="selectArtifact('pillar')">Temple Pillar</button>
+            <button class="tab-btn" id="tab-mandala" onclick="selectArtifact('mandala')">Royal Mandala</button>
+          </div>
+
+          <div class="studio-panel">
+            <span class="card-tag" style="color: var(--gold-light);" id="art-origin">Thanjavur &amp; Swamimalai Guild</span>
+            <h3 id="art-title">Imperial Chola Temple Kalash</h3>
+            <p id="art-desc">Hand-cast in five-metal Panchaloha alloy using ancient Chola lost-wax metallurgy. Features concentric sacred rings and burnished temple gold finish.</p>
+            <div class="price-row">
+              <div>
+                <span style="font-size:11px; color:rgba(250,246,240,0.55); display:block;">Collector Price</span>
+                <strong class="serif" style="font-size:26px; color:var(--gold-light);" id="art-price">$480 USD</strong>
+              </div>
+              <button class="btn-primary" style="background:var(--gold); color:var(--charcoal);" onclick="addCurrent3DToBag()">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIONS 3 TO 9: ALL 7 CURATED CATEGORIES -->
+  <section id="categories" class="section container">
+    <div class="section-header">
+      <span class="eyebrow">Curated Marketplace</span>
+      <h2>Signature Indian Collections</h2>
+      <p>Seven dedicated verticals uniting India’s finest craftspeople and contemporary design houses.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- 3. Traditional Handicrafts -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #E8C96B, #B85032);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="60" rx="26" ry="28" fill="#231D1A"/>
+            <rect x="40" y="22" width="20" height="14" rx="4" fill="#FAF6F0"/>
+            <path d="M24 60 H76" stroke="#C59B27" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">01 • GI Certified</span>
+          <h3>Traditional Handicrafts</h3>
+          <p>Bidriware silver inlay, Channapatna lacquerware, and Mysore sandalwood carvings crafted by heritage guilds.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Handicrafts →</a></div>
+      </div>
+
+      <!-- 4. Handmade Products -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #C97A57, #8C3B24);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <path d="M32 30 H68 L62 82 H38 Z" fill="#FAF6F0"/>
+            <circle cx="50" cy="54" r="10" fill="#B85032"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">02 • Small Batch</span>
+          <h3>Handmade Products</h3>
+          <p>Hand-beaten Kansa bronze tableware, organic terracotta vessels, and artisanal botanical papers.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Handmade →</a></div>
+      </div>
+
+      <!-- 5. Indian Textiles & Handlooms -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #7A2323, #C59B27);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <rect x="22" y="22" width="56" height="56" stroke="#FAF6F0" stroke-width="3"/>
+            <path d="M22 22 L78 78 M78 22 L22 78" stroke="#E8C96B" stroke-width="2"/>
+            <circle cx="50" cy="50" r="12" fill="#FAF6F0"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">03 • Royal Weaves</span>
+          <h3>Indian Textiles &amp; Handlooms</h3>
+          <p>Kanchipuram pure zari silks, Kashmiri Pashmina shawls, and Chettinad organic cotton weaves.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Handlooms →</a></div>
+      </div>
+
+      <!-- 6. Art, Sculptures & Collectibles -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #3A2E28, #C59B27);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="48" r="28" stroke="#E8C96B" stroke-width="3"/>
+            <circle cx="50" cy="48" r="10" fill="#FAF6F0"/>
+            <rect x="30" y="80" width="40" height="8" fill="#C59B27"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">04 • Fine Gallery</span>
+          <h3>Art, Sculptures &amp; Collectibles</h3>
+          <p>Chola-style lost-wax bronzes, Thanjavur 22k gold-foil paintings, and contemporary Indian gallery sculptures.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Fine Art →</a></div>
+      </div>
+
+      <!-- 7. Home & Living -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #DFC8AA, #9E7B56);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <path d="M25 75 V45 A25 25 0 0 1 75 45 V75 Z" fill="#231D1A"/>
+            <circle cx="50" cy="48" r="9" fill="#C59B27"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">05 • Architectural Decor</span>
+          <h3>Home &amp; Living</h3>
+          <p>Makrana marble inlay tables, hand-knotted Jaipur rugs, and carved teakwood accents for modern interiors.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Home &amp; Living →</a></div>
+      </div>
+
+      <!-- 8. Jewellery & Lifestyle -->
+      <div class="card">
+        <div class="art-banner" style="background: linear-gradient(135deg, #B85032, #E8C96B);">
+          <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="52" r="24" stroke="#FAF6F0" stroke-width="4"/>
+            <polygon points="50,18 56,28 44,28" fill="#231D1A"/>
+            <circle cx="50" cy="76" r="5" fill="#231D1A"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">06 • Heritage Adornment</span>
+          <h3>Jewellery &amp; Lifestyle</h3>
+          <p>South Indian temple gold filigree, Jaipur Kundan-Meena heirloom pieces, and hand-distilled Kannauj attars.</p>
+        </div>
+        <div class="card-footer"><a href="#featured" class="card-tag">Explore Jewellery →</a></div>
+      </div>
+    </div>
+
+    <!-- 9. Made in India Collections Banner -->
+    <div class="flagship-banner">
+      <div style="max-width: 680px;">
+        <span class="card-tag" style="color: var(--gold-light);">07 • Flagship Capsule</span>
+        <h3 class="serif" style="font-size: 34px; margin: 8px 0;">Made in India: Modern Design &amp; Manufacturing</h3>
+        <p style="font-size: 15px; opacity: 0.9;">Showcasing India’s precision engineering, sustainable textiles, and export-grade contemporary studios setting new global benchmarks.</p>
+      </div>
+      <a href="#featured" class="btn-primary" style="background: var(--ivory); color: var(--charcoal);">View Flagship Capsule</a>
+    </div>
+  </section>
+
+  <!-- 10. FEATURED PRODUCTS -->
+  <section id="featured" class="section" style="background: var(--sand); border-top: 1px solid rgba(197,155,39,0.25); border-bottom: 1px solid rgba(197,155,39,0.25);">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Curator's Selection</span>
+        <h2>Featured Global Editions</h2>
+        <p>Authenticated collector pieces ready for insured worldwide delivery.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="background: var(--ivory);">
+          <div class="art-banner" style="height: 180px; background: linear-gradient(135deg, #8E2927, #C59B27);">
+            <span class="serif" style="color: #FAF6F0; font-size: 20px; font-style: italic;">Kanchipuram Zari Silk</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Tamil Nadu • Handloom</span>
+            <h3 style="font-size: 20px;">Korvai Temple Border Stole</h3>
+            <p>Pure mulberry silk woven with 24k gold-electroplated silver zari.</p>
+          </div>
+          <div class="card-footer">
+            <strong class="serif" style="font-size: 20px;">$320</strong>
+            <button class="btn-primary" style="padding: 9px 18px; font-size: 11px;" onclick="addToBag('Korvai Temple Border Stole', 320)">Add to Bag</button>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--ivory);">
+          <div class="art-banner" style="height: 180px; background: linear-gradient(135deg, #3D2B22, #B85032);">
+            <span class="serif" style="color: #FAF6F0; font-size: 20px; font-style: italic;">Swamimalai Bronze</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Thanjavur • Sculpture</span>
+            <h3 style="font-size: 20px;">Chola Celestial Deepam</h3>
+            <p>Hand-chiselled solid bronze ceremonial lamp by 5th-generation Sthapathis.</p>
+          </div>
+          <div class="card-footer">
+            <strong class="serif" style="font-size: 20px;">$410</strong>
+            <button class="btn-primary" style="padding: 9px 18px; font-size: 11px;" onclick="addToBag('Chola Celestial Deepam', 410)">Add to Bag</button>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--ivory);">
+          <div class="art-banner" style="height: 180px; background: linear-gradient(135deg, #E8DFD1, #B69D74);">
+            <span class="serif" style="color: #231D1A; font-size: 20px; font-style: italic;">Agra Pietra Dura</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Uttar Pradesh • Home</span>
+            <h3 style="font-size: 20px;">Makrana Marble Lotus Platter</h3>
+            <p>Semi-precious lapis lazuli &amp; malachite hand-inlaid in white marble.</p>
+          </div>
+          <div class="card-footer">
+            <strong class="serif" style="font-size: 20px;">$275</strong>
+            <button class="btn-primary" style="padding: 9px 18px; font-size: 11px;" onclick="addToBag('Makrana Marble Lotus Platter', 275)">Add to Bag</button>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--ivory);">
+          <div class="art-banner" style="height: 180px; background: linear-gradient(135deg, #B85032, #D4AF37);">
+            <span class="serif" style="color: #FAF6F0; font-size: 20px; font-style: italic;">Temple Gold Nakshi</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Madurai • Jewellery</span>
+            <h3 style="font-size: 20px;">Sangam Lotus Cuff Bracelet</h3>
+            <p>22k gold-vermeil sterling silver crafted with ancient repoussé technique.</p>
+          </div>
+          <div class="card-footer">
+            <strong class="serif" style="font-size: 20px;">$540</strong>
+            <button class="btn-primary" style="padding: 9px 18px; font-size: 11px;" onclick="addToBag('Sangam Lotus Cuff Bracelet', 540)">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ARTISAN AND MANUFACTURER STORIES -->
+  <section id="artisans" class="section container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Direct Provenance</span>
+        <h2 style="font-size: 42px; margin-bottom: 16px;">Artisan &amp; Maker Stories</h2>
+        <p>Every KAVINORA creation carries a digital provenance certificate introducing the master artisan or ethical Indian workshop behind it.</p>
+        <div class="quote-box">
+          <p class="serif" style="font-size: 20px; font-style: italic; color: var(--charcoal); margin-bottom: 8px;">
+            “When a collector in London or New York holds our bronze, they hold 1,000 years of Chola rhythm in their hands.”
+          </p>
+          <span class="card-tag">— Master Sthapathi R. Sundaram, Swamimalai</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag">Kanchipuram Weavers Guild</span>
+            <h3>400+ Master Loom Families</h3>
+            <p>Direct fair-trade partnerships ensuring zero middlemen and sustainable livelihood for classical silk weavers.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag">Jaipur &amp; Moradabad Studios</span>
+            <h3>Next-Gen Export Makers</h3>
+            <p>ISO-certified Indian design ateliers combining ancestral hand-finishing with precision modern quality control.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. ABOUT THE BRAND -->
+  <section id="about" class="section" style="background: var(--sand); border-top: 1px solid rgba(197,155,39,0.25);">
+    <div class="container" style="max-width: 820px; text-align: center;">
+      <span class="eyebrow">About KAVINORA</span>
+      <h2 style="font-size: 42px; margin-bottom: 18px;">Where "Kavin" Meets Global Aura</h2>
+      <p style="font-size: 17px; color: var(--muted);">
+        Derived from the classical Sangam Tamil word <strong>“Kavin” (கவின்)</strong>—meaning timeless beauty, grace, and artistic mastery—<strong>KAVINORA</strong> elevates Indian-made products onto the world’s premier luxury stage. We unite India’s millennia-old craft ecosystems with modern manufacturing excellence for customers across North America, Europe, the Middle East, and Asia-Pacific.
+      </p>
+    </div>
+  </section>
+
+  <!-- 13. CONTACT PAGE & FOOTER -->
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <span class="serif" style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: var(--gold-light);">KAVINORA</span>
+        <p style="color: rgba(250,246,240,0.72); margin: 16px 0 24px; max-width: 400px;">
+          Made in India. Inspired by Heritage. Created for the World. Global collector concierge &amp; B2B export partnerships.
+        </p>
+        <p style="font-size: 13px; color: rgba(250,246,240,0.6);">Global Hubs: Chennai • Bengaluru • Mumbai • London • New York</p>
+        <p style="font-size: 13px; color: var(--gold-light); margin-top: 6px;">Concierge: concierge@kavinora.com</p>
+      </div>
+
+      <div class="contact-card">
+        <h3 style="font-size: 26px;">Connect With Our Global Concierge</h3>
+        <form class="form-grid" onsubmit="submitInquiry(event)">
+          <input type="text" required placeholder="Your Full Name" />
+          <input type="email" required placeholder="Email Address" />
+          <select class="full-span">
+            <option>Private Collector Inquiry</option>
+            <option>International Retail / Wholesale Partnership</option>
+            <option>Indian Artisan / Manufacturer Onboarding</option>
+          </select>
+          <textarea rows="3" class="full-span" required placeholder="Tell us about the Indian craft or collection you are interested in..."></textarea>
+          <button type="submit" class="btn-primary full-span">Send Concierge Inquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 12px; color: rgba(250,246,240,0.5);">
+      <span>© 2026 KAVINORA International Marketplace. All rights reserved.</span>
+      <span>Brand Identity &amp; Interactive 3D Web Architecture</span>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+
+  <!-- SELF-CONTAINED 3D ENGINE (WORKS 100% OFFLINE & ONLINE) -->
+  <script>
+    // Cart & UI Logic
+    let bag = [];
+    function addToBag(name, price) {
+      bag.push({ name, price });
+      document.getElementById('bag-count').innerText = bag.length;
+      notify(`Added "${name}" ($${price}) to your KAVINORA bag.`);
+    }
+    function openBag() {
+      const total = bag.reduce((s, i) => s + i.price, 0);
+      notify(bag.length ? `Collector Bag: ${bag.length} item(s) • Total: $${total} USD` : 'Your KAVINORA bag is currently empty.');
+    }
+    function submitInquiry(e) {
+      e.preventDefault();
+      notify('Thank you! Our KAVINORA Global Concierge will contact you within 24 hours.');
+      e.target.reset();
+    }
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    // ========================================================
+    // CUSTOM 3D PROJECTION ENGINE FOR HERO TEMPLE SANCTUM
+    // ========================================================
+    (function runHero3D() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, rotY = 0.4, isDragging = false, lastX = 0;
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        rotY += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+      canvas.addEventListener('touchstart', e => { isDragging = true; lastX = e.touches[0].clientX; });
+      canvas.addEventListener('touchend', () => isDragging = false);
+      canvas.addEventListener('touchmove', e => {
+        if (!isDragging) return;
+        rotY += (e.touches[0].clientX - lastX) * 0.012;
+        lastX = e.touches[0].clientX;
+      });
+
+      function project(x, y, z) {
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const rx = x * cosY - z * sinY;
+        const rz = x * sinY + z * cosY;
+        const fov = 420 / (420 + rz);
+        return {
+          x: width / 2 + rx * fov,
+          y: height / 2 + y * fov,
+          z: rz,
+          scale: fov
+        };
+      }
+
+      // Generate 3D Urn + 4 Mandapam Pillars + Floating Gold Dust
+      const dust = Array.from({ length: 45 }, () => ({
+        x: (Math.random() - 0.5) * 260,
+        y: (Math.random() - 0.5) * 260,
+        z: (Math.random() - 0.5) * 260,
+        r: Math.random() * 2.5 + 1
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        if (!isDragging) rotY += 0.008;
+
+        // Ambient Halo Glow
+        const glow = ctx.createRadialGradient(width/2, height/2, 20, width/2, height/2, 210);
+        glow.addColorStop(0, 'rgba(197, 155, 39, 0.35)');
+        glow.addColorStop(1, 'rgba(197, 155, 39, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        // Stepped Plinth Rings
+        [135, 112, 90].forEach((radius, idx) => {
+          const yPos = 125 - idx * 14;
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.15) {
+            const p = project(Math.cos(a) * radius, yPos, Math.sin(a) * radius);
+            if (a === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.fillStyle = idx === 1 ? '#B85032' : '#D7C0A0';
+          ctx.fill();
+          ctx.strokeStyle = '#C59B27';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        // 4 Temple Pillars
+        const pillarAngles = [Math.PI/4, 3*Math.PI/4, 5*Math.PI/4, 7*Math.PI/4];
+        pillarAngles.forEach(ang => {
+          const px = Math.cos(ang) * 95;
+          const pz = Math.sin(ang) * 95;
+          const top = project(px, -95, pz);
+          const bot = project(px, 95, pz);
+          ctx.beginPath();
+          ctx.moveTo(top.x, top.y);
+          ctx.lineTo(bot.x, bot.y);
+          ctx.strokeStyle = 'rgba(146, 58, 33, 0.45)';
+          ctx.lineWidth = 10 * top.scale;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Gold Capital
+          ctx.beginPath();
+          ctx.arc(top.x, top.y, 8 * top.scale, 0, Math.PI * 2);
+          ctx.fillStyle = '#C59B27';
+          ctx.fill();
+        });
+
+        // Central 3D Golden Chola Kalash (Lathe Profile)
+        const profile = [
+          [0, 88], [42, 88], [30, 72], [68, 25], [64, -18],
+          [28, -45], [40, -62], [18, -78], [0, -108]
+        ];
+        for (let i = 0; i < profile.length - 1; i++) {
+          const [r1, y1] = profile[i];
+          const [r2, y2] = profile[i + 1];
+          const p1 = project(0, y1, 0);
+          const p2 = project(0, y2, 0);
+          const grad = ctx.createLinearGradient(width/2 - r1, p1.y, width/2 + r1, p2.y);
+          grad.addColorStop(0, '#8E6B13');
+          grad.addColorStop(0.45, '#F3D77E');
+          grad.addColorStop(1, '#B85032');
+
+          ctx.beginPath();
+          ctx.ellipse(p1.x, p1.y, r1, r1 * 0.28, 0, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,248,225,0.4)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Sacred Gopuram Halo Ring
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.1) {
+          const p = project(Math.cos(a) * 115, Math.sin(a) * 115 - 10, 0);
+          if (a === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = '#C59B27';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Floating Gold Particles
+        dust.forEach(d => {
+          const p = project(d.x, d.y, d.z);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, d.r * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(197, 155, 39, 0.75)';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ========================================================
+    // CUSTOM 3D PRODUCT STUDIO VIEWER (SWITCHABLE ARTIFACTS)
+    // ========================================================
+    let activeType = 'kalash';
+    const artifacts = {
+      kalash: {
+        origin: 'Thanjavur & Swamimalai Guild',
+        title: 'Imperial Chola Temple Kalash',
+        desc: 'Hand-cast in five-metal Panchaloha alloy using ancient Chola lost-wax metallurgy. Features concentric sacred rings and burnished temple gold finish.',
+        price: 480
+      },
+      pillar: {
+        origin: 'Belur & Halebidu Architectural Guild',
+        title: 'Hoysala Lathe-Turned Temple Pillar',
+        desc: 'Miniature architectural column sculpted from Deccan black granite and brass rings inspired by 12th-century South Indian mandapams.',
+        price: 650
+      },
+      mandala: {
+        origin: 'Madurai Royal Goldsmiths',
+        title: 'Sangam Sunburst Gold Mandala',
+        desc: 'Intricate 22k gold-plated geometric medallion symbolizing classical Tamil poetic symmetry and royal heritage.',
+        price: 390
+      }
+    };
+
+    function selectArtifact(type) {
+      activeType = type;
+      const item = artifacts[type];
+      document.getElementById('art-origin').innerText = item.origin;
+      document.getElementById('art-title').innerText = item.title;
+      document.getElementById('art-desc').innerText = item.desc;
+      document.getElementById('art-price').innerText = `$${item.price} USD`;
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + type).classList.add('active');
+    }
+
+    function addCurrent3DToBag() {
+      const item = artifacts[activeType];
+      addToBag(item.title, item.price);
+    }
+
+    (function runProduct3D() {
+      const canvas = document.getElementById('productCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, angleY = 0, drag = false, prevX = 0;
+
+      function resize() {
+        w = canvas.width = canvas.parentElement.clientWidth;
+        h = canvas.height = canvas.parentElement.clientHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      canvas.addEventListener('mousedown', e => { drag = true; prevX = e.clientX; });
+      window.addEventListener('mouseup', () => drag = false);
+      window.addEventListener('mousemove', e => {
+        if (!drag) return;
+        angleY += (e.clientX - prevX) * 0.012;
+        prevX = e.clientX;
+      });
+      canvas.addEventListener('touchstart', e => { drag = true; prevX = e.touches[0].clientX; });
+      canvas.addEventListener('touchend', () => drag = false);
+      canvas.addEventListener('touchmove', e => {
+        if (!drag) return;
+        angleY += (e.touches[0].clientX - prevX) * 0.015;
+        prevX = e.touches[0].clientX;
+      });
+
+      function proj(x, y, z) {
+        const c = Math.cos(angleY), s = Math.sin(angleY);
+        const rx = x * c - z * s;
+        const rz = x * s + z * c;
+        const f = 440 / (440 + rz);
+        return { x: w/2 + rx * f, y: h/2 + y * f, f };
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        if (!drag) angleY += 0.012;
+
+        // Pedestal Base
+        ctx.beginPath();
+        ctx.ellipse(w/2, h/2 + 130, 120, 30, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(197, 155, 39, 0.18)';
+        ctx.fill();
+        ctx.strokeStyle = '#C59B27';
+        ctx.stroke();
+
+        if (activeType === 'kalash') {
+          for (let y = -105; y <= 105; y += 6) {
+            const norm = y / 105;
+            const radius = Math.max(8, Math.sin((norm + 1) * Math.PI * 0.85) * 78 + (norm > 0.6 ? 25 : 0));
+            const p = proj(0, y, 0);
+            const g = ctx.createLinearGradient(w/2 - radius, p.y, w/2 + radius, p.y);
+            g.addColorStop(0, '#78560D');
+            g.addColorStop(0.5, '#F5D97E');
+            g.addColorStop(1, '#B85032');
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, radius, radius * 0.28, 0, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+          }
+        } else if (activeType === 'pillar') {
+          for (let y = -115; y <= 115; y += 7) {
+            const isRing = Math.abs(y) > 95 || Math.abs(y) < 12 || Math.abs(Math.abs(y) - 52) < 8;
+            const radius = isRing ? 64 : 42;
+            const p = proj(0, y, 0);
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, radius, radius * 0.25, 0, 0, Math.PI * 2);
+            ctx.fillStyle = isRing ? '#E8C96B' : '#B85032';
+            ctx.fill();
+            ctx.strokeStyle = '#231D1A';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        } else {
+          // 3D Rotating Sunburst Mandala
+          for (let layer = 0; layer < 3; layer++) {
+            const r = 105 - layer * 28;
+            const spokes = 16 - layer * 4;
+            for (let i = 0; i < spokes; i++) {
+              const a = (i / spokes) * Math.PI * 2;
+              const p1 = proj(Math.cos(a) * r, Math.sin(a) * r, (layer - 1) * 18);
+              const p2 = proj(0, 0, (layer - 1) * 24);
+              ctx.beginPath();
+              ctx.moveTo(p2.x, p2.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.strokeStyle = layer === 1 ? '#B85032' : '#E8C96B';
+              ctx.lineWidth = 4 - layer;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(p1.x, p1.y, 5 * p1.f, 0, Math.PI * 2);
+              ctx.fillStyle = '#FAF6F0';
+              ctx.fill();
+            }
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
